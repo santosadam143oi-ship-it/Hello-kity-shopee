@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Kitty - Jogo de Cuidados</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎀 Hello Kitty 🎀</h1>
+            <div class="coins-display">
+                <span class="coin-icon">💰</span>
+                <span id="coins">0</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Área de Status -->
+            <section class="status-section">
+                <div class="status-bars">
+                    <div class="status-bar">
+                        <label>Fome</label>
+                        <div class="bar-container">
+                            <div id="hungerBar" class="bar-fill" style="width: 100%; background: #FF69B4;"></div>
+                        </div>
+                        <span id="hungerValue">100%</span>
+                    </div>
+
+                    <div class="status-bar">
+                        <label>Felicidade</label>
+                        <div class="bar-container">
+                            <div id="happinessBar" class="bar-fill" style="width: 100%; background: #FFD700;"></div>
+                        </div>
+                        <span id="happinessValue">100%</span>
+                    </div>
+
+                    <div class="status-bar">
+                        <label>Energia</label>
+                        <div class="bar-container">
+                            <div id="energyBar" class="bar-fill" style="width: 100%; background: #87CEEB;"></div>
+                        </div>
+                        <span id="energyValue">100%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Personagem -->
+            <section class="character-section">
+                <div class="character-container">
+                    <div id="character" class="character">
+                        <div class="cat-head">
+                            <div class="bow"></div>
+                            <div class="ears">
+                                <div class="ear"></div>
+                                <div class="ear"></div>
+                            </div>
+                            <div class="face">
+                                <div class="eyes">
+                                    <div class="eye">
+                                        <div class="pupil"></div>
+                                    </div>
+                                    <div class="eye">
+                                        <div class="pupil"></div>
+                                    </div>
+                                </div>
+                                <div class="nose"></div>
+                                <div class="mouth"></div>
+                            </div>
+                        </div>
+                        <div class="body"></div>
+                    </div>
+                </div>
+                <div class="thought-bubble" id="thoughtBubble"></div>
+            </section>
+
+            <!-- Ações -->
+            <section class="actions-section">
+                <button class="action-btn" id="feedBtn" onclick="feed()">
+                    <span class="emoji">🍪</span>
+                    <span>Alimentar</span>
+                </button>
+
+                <button class="action-btn" id="playBtn" onclick="play()">
+                    <span class="emoji">🎮</span>
+                    <span>Brincar</span>
+                </button>
+
+                <button class="action-btn" id="sleepBtn" onclick="sleep()">
+                    <span class="emoji">😴</span>
+                    <span>Dormir</span>
+                </button>
+
+                <button class="action-btn" id="petBtn" onclick="pet()">
+                    <span class="emoji">🤗</span>
+                    <span>Acariciar</span>
+                </button>
+
+                <button class="action-btn" id="minigameBtn" onclick="openMinigames()">
+                    <span class="emoji">🎲</span>
+                    <span>Minigames</span>
+                </button>
+            </section>
+
+            <!-- Minigames -->
+            <section class="minigames-section" id="minigamesSection" style="display: none;">
+                <h2>🎮 Minigames</h2>
+                <div class="minigame-options">
+                    <button class="minigame-btn" onclick="startMemoryGame()">🧠 Jogo da Memória</button>
+                    <button class="minigame-btn" onclick="startClickGame()">👆 Jogo de Cliques</button>
+                    <button class="minigame-btn" onclick="startGuessGame()">❓ Adivinhe o Número</button>
+                    <button class="minigame-btn" onclick="startPuzzleGame()">🧩 Quebra-Cabeça</button>
+                    <button class="minigame-btn" onclick="startColorGame()">🎨 Jogo das Cores</button>
+                    <button class="minigame-btn" onclick="startMathGame()">➕ Jogo de Matemática</button>
+                </div>
+                <div id="minigameArea"></div>
+                <button class="back-btn" onclick="closeMinigames()">Voltar</button>
+            </section>
+
+            <!-- Loja -->
+            <section class="shop-section">
+                <h2>🛍️ Loja</h2>
+                <div class="shop-items">
+                    <div class="shop-item" onclick="buyItem('treat', 50)">
+                        <div class="item-icon">🧁</div>
+                        <div class="item-name">Bolo</div>
+                        <div class="item-price">50 💰</div>
+                    </div>
+
+                    <div class="shop-item" onclick="buyItem('toy', 100)">
+                        <div class="item-icon">🎈</div>
+                        <div class="item-name">Balão</div>
+                        <div class="item-price">100 💰</div>
+                    </div>
+
+                    <div class="shop-item" onclick="buyItem('dress', 150)">
+                        <div class="item-icon">👗</div>
+                        <div class="item-name">Vestido</div>
+                        <div class="item-price">150 💰</div>
+                    </div>
+
+                    <div class="shop-item" onclick="buyItem('accessory', 200)">
+                        <div class="item-icon">💎</div>
+                        <div class="item-name">Acessório</div>
+                        <div class="item-price">200 💰</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 70 Coisas -->
+            <section class="collection-section">
+                <h2>🎁 100 Coisas</h2>
+                <p>Coletados: <span id="collectedCount">0</span>/100</p>
+                <div class="collection-grid" id="collectionGrid">
+                    <!-- Itens serão adicionados dinamicamente -->
+                </div>
+                <button class="collect-btn" onclick="collectRandomItem()">Coletar Item Aleatório (10 💰)</button>
+                <button class="collect-btn" onclick="collectRareItem()">Coletar Item Raro (50 💰)</button>
+            </section>
+
+            <!-- Estatísticas -->
+            <section class="stats-section">
+                <h2>📊 Estatísticas</h2>
+                <div class="stats-grid">
+                    <div class="stat">
+                        <span class="stat-label">Nível</span>
+                        <span class="stat-value" id="level">1</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">XP</span>
+                        <span class="stat-value" id="xp">0/100</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Refeições</span>
+                        <span class="stat-value" id="mealCount">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Brincadeiras</span>
+                        <span class="stat-value" id="playCount">0</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <button class="reset-btn" onclick="resetGame()">🔄 Reiniciar Jogo</button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
